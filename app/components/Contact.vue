@@ -227,6 +227,7 @@ const handleSubmit = () => {
 }
 
 // Informações de contato
+// TODO adc link google mais na localização, deixar visivel que é "clicavel"
 const contactInfo = [
   {
     icon: MapPin,

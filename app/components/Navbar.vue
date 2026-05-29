@@ -7,7 +7,7 @@
           @click="scrollToSection('inicio')"
           class="flex items-center gap-3 group"
         >
-          <img src="/img.png" alt="Mennozi" class="h-10 w-10" />
+          <img src="/img.png" alt="Mennozi" class="h-10 w-10" /> // TODO
           <span
             class="text-2xl italic tracking-wide text-[var(--text-dark)]"
             :style="{ fontFamily: 'var(--font-serif)', fontWeight: 300 }"
