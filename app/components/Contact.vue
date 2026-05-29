@@ -232,9 +232,9 @@ const contactInfo = [
     icon: MapPin,
     label: 'Localização',
     details: [
-      'Rua das Madeiras, 123',
-      'Jardim Industrial',
-      'São Paulo - SP, 01234-567',
+      'Av Tiete, 123',
+      'Vila Gerty',
+      'São Caetano Do Sul - SP, 01234-567',
     ],
   },
   {
