@@ -1,0 +1,36 @@
+:root {
+  --font-size: 16px;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+
+  /* Gusto Verde Color Palette */
+  --deep-green: #2D4A3E;
+  --soft-beige: #F5F1E8;
+  --accent-gold: #C9A66B;
+  --text-dark: #1a1a1a;
+  --text-light: #6B6B6B;
+  --card: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --radius: 0.625rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  background: var(--background);
+  line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
