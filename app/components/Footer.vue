@@ -5,7 +5,7 @@
         <!-- Logo and Tagline -->
         <div class="md:col-span-5">
           <div class="flex items-center gap-3 mb-6">
-            <!--     TODO arrumar logo marcenaria, (retirar todos logo nuxt Antes!!!)        -->
+            <!--     TODO arrumar logo marcenaria, (retirar todos logo nuxo)        -->
             <img src="/img.png" alt="Marcenaria Mennozi" class="h-10 w-10 opacity-80" />
             <div>
               <h3 class="tracking-wider" :style="{ fontFamily: 'var(--font-serif)', color: 'var(--text-dark)' }">
@@ -19,6 +19,7 @@
           >
             Crafting timeless furniture with passion and precision since 2009
           </p>
+<!--          TODO alterar fonte (Crafting)-->
           <div
             :style="{
               width: '80px',
