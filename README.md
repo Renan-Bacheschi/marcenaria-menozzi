@@ -19,22 +19,6 @@ Landing Page de alto padrão desenvolvida para a Marcenaria Menozzi, focada em d
 - UX Adaptativa
 - Design Driven
 
-## Como Executar o Projeto
-
-1. Instale as dependências:
-   ```bash
-   npm install
-   ```
-
-2. Inicie o servidor de desenvolvimento:
-   ```bash
-   npm run dev
-   ```
-
-3. Build para produção:
-   ```bash
-   npm run build
-   ```
 
 ## Estrutura do Projeto
 
