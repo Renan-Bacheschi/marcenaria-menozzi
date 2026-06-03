@@ -1,1 +1,0 @@
-export { default } from "file:///Users/renanzin/Desktop/Marcenaria-menozzi/node_modules/@nuxt/vite-builder/dist/vite-node-entry.mjs"
