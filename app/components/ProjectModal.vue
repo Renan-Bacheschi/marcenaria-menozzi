@@ -152,7 +152,7 @@
                   {{ project.title }}
                 </Heading>
                 <div class="flex items-center gap-3 pt-1">
-                  <Divider color="gold" width="28px" />
+                  <Divider color="gold" width="28px"/>
                   <p
                       class="text-sm"
                       style="font-family: var(--font-sans); font-weight: 300; color: #6B6B6B"
@@ -292,7 +292,19 @@
                     Mais em {{ project.woodTone }}
                   </span>
                 </button>
-
+                <!-- TODO ajustar tamanho de todos  -->
+                <button
+                    @click="handleDiscoverMore('environment', )"
+                    class="w-full text left px-3 py-2.5 rounded-lg transition-all duration-300 hover:shadow-sm group:"
+                    style="background-color: rgba(201, 166, 107, 0.08); border: 1px solid rgba(201, 166, 107, 0.2)"
+                >
+                  <span
+                      class="text-xs group-hover:translate-x-1  transition-transform duration-300"
+                      style="font-family: var(--font-sans); font-weight: 300; color: #2D4A3E"
+                  >
+                    Ver mais {{ project.woodTone }}{{ project.environment }}
+                  </span>
+                </button>
               </div>
             </div>
           </div>
@@ -355,10 +367,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
-import { X, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import {ref, computed, watch} from 'vue'
+import {X, ChevronLeft, ChevronRight} from 'lucide-vue-next'
 // Importar componentes UI reutilizáveis
-import { IconButton, Heading, Divider } from './ui'
+import {IconButton, Heading, Divider} from './ui'
 
 // Interface de Material
 interface Material {
@@ -485,7 +497,7 @@ const handleDiscoverMore = (type: 'environment' | 'wood' | 'both') => {
   setTimeout(() => {
     const projectsSection = document.getElementById('projetos')
     if (projectsSection) {
-      projectsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      projectsSection.scrollIntoView({behavior: 'smooth', block: 'start'})
     }
   }, 400) // Aguarda a animação de fechamento do modal (400ms)
 }
