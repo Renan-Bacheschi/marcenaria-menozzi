@@ -42,12 +42,12 @@
           :style="{ fontFamily: 'var(--font-sans)', fontWeight: 300 }"
         >
           <p class="text-base leading-loose" :style="{ color: 'var(--text-dark)' }">
-            <span class="italic" :style="{ fontFamily: 'var(--font-serif)' }">
+            <span class="capitalize" :style="{ fontFamily: 'var(--font-serif)' }">
               A Marcenaria Mennozi combina
             </span>{" "}
             artesanato tradicional com sensibilidade de design moderno.
-            Cada peça conta uma história de dedicação, precisão e arte transmitida
-            através de gerações.
+            Cada peça conta uma história de dedicação e arte transmitida
+            através de gerações da familia Mennozi.
           </p>
           <p class="text-base leading-loose" :style="{ color: 'var(--text-dark)' }">
             A oficina mescla perfeitamente o charme rústico com a elegância contemporânea,

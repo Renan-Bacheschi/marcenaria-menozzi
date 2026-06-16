@@ -9,7 +9,7 @@
           class="relative text-sm transition-colors pb-2 uppercase tracking-[0.15em]"
           :style="`
           font-family: var(--font-sans);
-          font-weight: 300;
+         font-weight: 300;
           color: ${activeFilter === filter ? '#2D4A3E' : '#6B6B6B'};
         `"
       >
