@@ -22,7 +22,7 @@
           class="text-xs tracking-[0.35em] uppercase text-white/95 mb-8"
           :style="{ fontFamily: 'var(--font-sans)', fontWeight: 300, letterSpacing: '0.35em' }"
         >
-          Marcenaria Mennozi · Est. 2009
+          Marcenaria Mennozi · DESDE 1980
         </p>
 
         <!-- Título Principal -->
