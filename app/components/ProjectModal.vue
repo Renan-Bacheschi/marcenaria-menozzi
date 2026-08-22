@@ -60,12 +60,13 @@
 
                 <!-- Imagem Alta - Superior Direita -->
                 <div
+                    v-if="galleryImages[1]"
                     class="col-span-5 row-span-7 relative overflow-hidden group cursor-pointer"
                     style="border-radius: 16px"
                     @click="selectImage(1)"
                 >
                   <NuxtImg
-                      :src="galleryImages[1] || galleryImages[0]"
+                      :src="galleryImages[1]"
                       :alt="project.title"
                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
@@ -74,12 +75,13 @@
 
                 <!-- Imagem Média - Meio Esquerda -->
                 <div
+                    v-if="galleryImages[2]"
                     class="col-span-4 row-span-5 relative overflow-hidden group cursor-pointer"
                     style="border-radius: 16px"
                     @click="selectImage(2)"
                 >
                   <NuxtImg
-                      :src="galleryImages[2] || galleryImages[0]"
+                      :src="galleryImages[2]"
                       :alt="project.title"
                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
@@ -88,12 +90,13 @@
 
                 <!-- Imagem Pequena - Meio Centro -->
                 <div
+                    v-if="galleryImages[3]"
                     class="col-span-3 row-span-5 relative overflow-hidden group cursor-pointer"
                     style="border-radius: 16px"
                     @click="selectImage(3)"
                 >
                   <NuxtImg
-                      :src="galleryImages[3] || galleryImages[0]"
+                      :src="galleryImages[3]"
                       :alt="project.title"
                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
@@ -102,12 +105,13 @@
 
                 <!-- Imagem Larga - Inferior Direita -->
                 <div
+                    v-if="galleryImages[4]"
                     class="col-span-5 row-span-4 relative overflow-hidden group cursor-pointer"
                     style="border-radius: 16px"
                     @click="selectImage(4)"
                 >
                   <NuxtImg
-                      :src="galleryImages[4] || galleryImages[0]"
+                      :src="galleryImages[4]"
                       :alt="project.title"
                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
@@ -316,8 +320,24 @@
               <ChevronLeft :size="16" :stroke-width="1.5"/>
             </IconButton>
 
-            <!-- Miniaturas Centralizadas -->
+            <!-- Navegação do Mosaico e Miniaturas Centralizadas -->
             <div class="flex gap-2 items-center justify-center">
+              <button
+                  aria-label="Voltar para o mosaico"
+                  @click="showGrid"
+                  class="relative flex-shrink-0 flex items-center justify-center overflow-hidden transition-all duration-300"
+                  :style="`
+                  width: 56px;
+                  height: 56px;
+                  border-radius: 10px;
+                  border: ${isGridView ? '2px solid #C9A66B' : '2px solid transparent'};
+                  opacity: ${isGridView ? 1 : 0.5};
+                  background-color: rgba(45, 74, 62, 0.06);
+                `"
+              >
+                <LayoutGrid :size="20" :stroke-width="1.5" style="color: #2D4A3E"/>
+              </button>
+
               <button
                   v-for="(image, index) in galleryImages"
                   :key="index"
@@ -358,7 +378,7 @@
 
 <script setup lang="ts">
 import {ref, computed, watch} from 'vue'
-import {Armchair, BedDouble, BriefcaseBusiness, CookingPot, X, ChevronLeft, ChevronRight} from 'lucide-vue-next'
+import {Armchair, BedDouble, BriefcaseBusiness, CookingPot, LayoutGrid, X, ChevronLeft, ChevronRight} from 'lucide-vue-next'
 // Importar componentes UI reutilizáveis
 import {IconButton, Heading, Divider} from './ui'
 
@@ -407,13 +427,7 @@ watch(() => props.isOpen, (isOpen) => {
 // Imagens da galeria
 const galleryImages = computed(() => {
   if (!props.project) return []
-  return props.project.gallery || [
-    props.project.image,
-    props.project.image,
-    props.project.image,
-    props.project.image,
-    props.project.image,
-  ]
+  return props.project.gallery?.length ? props.project.gallery : [props.project.image]
 })
 
 // Descrição do projeto
@@ -461,6 +475,11 @@ const prevImage = () => {
 // Selecionar imagem específica
 const selectImage = (index: number) => {
   currentImageIndex.value = index
+}
+
+// Voltar para a visualização em mosaico.
+const showGrid = () => {
+  currentImageIndex.value = null
 }
 
 // Manipular ação de "Descobrir Mais"
