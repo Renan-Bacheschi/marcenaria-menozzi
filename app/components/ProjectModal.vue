@@ -173,7 +173,7 @@
               </div>
 
               <!-- Paleta de Materiais - 2 Bolinhas Pequenas (16px) -->
-              <div class="mb-5 pb-5 border-b" style="border-color: rgba(45, 74, 62, 0.12)">
+              <div class="mt-2 mb-5 pb-5 border-b" style="border-color: rgba(45, 74, 62, 0.12)">
                 <h3
                     class="text-xs tracking-[0.2em] uppercase mb-3"
                     style="font-family: var(--font-sans); font-weight: 400; color: #2D4A3E"
@@ -224,7 +224,7 @@
               </div>
 
               <!-- Informações de Ambiente e Tom de Madeira -->
-              <div class="space-y-2.5 mb-6">
+              <div class="space-y-2.5 mb-5">
                 <div class="flex items-center justify-between">
                   <span
                       class="text-xs uppercase tracking-[0.15em]"
@@ -233,9 +233,15 @@
                     Ambiente
                   </span>
                   <span
-                      class="text-xs"
+                      class="flex items-center gap-1.5 text-xs"
                       style="font-family: var(--font-sans); font-weight: 400; color: #2D4A3E"
                   >
+                    <component
+                        :is="getEnvironmentIcon(project.environment)"
+                        :size="13"
+                        :stroke-width="1.5"
+                        aria-hidden="true"
+                    />
                     {{ getEnvironmentLabel(project.environment) }}
                   </span>
                 </div>
@@ -255,9 +261,6 @@
                 </div>
               </div>
 
-              <!-- Espaçador flexível -->
-              <div class="mb-4"></div>
-
               <!-- Botões de Descoberta - Rodapé Compacto da Sidebar -->
               <div class="pt-5 border-t space-y-2.5" style="border-color: rgba(45, 74, 62, 0.12)">
                 <h3
@@ -273,7 +276,7 @@
                     style="background-color: rgba(201, 166, 107, 0.08); border: 1px solid rgba(201, 166, 107, 0.2)"
                 >
                   <span
-                      class="text-xs group-hover:translate-x-1 inline-block transition-transform duration-300"
+                      class="text-xs max-w-full whitespace-normal break-words group-hover:translate-x-1 inline-block transition-transform duration-300"
                       style="font-family: var(--font-sans); font-weight: 300; color: #2D4A3E"
                   >
                     Mais {{ getEnvironmentPluralLabel(project.environment) }}
@@ -286,23 +289,10 @@
                     style="background-color: rgba(201, 166, 107, 0.08); border: 1px solid rgba(201, 166, 107, 0.2)"
                 >
                   <span
-                      class="text-xs group-hover:translate-x-1 inline-block transition-transform duration-300"
+                      class="text-xs max-w-full whitespace-normal break-words group-hover:translate-x-1 inline-block transition-transform duration-300"
                       style="font-family: var(--font-sans); font-weight: 300; color: #2D4A3E"
                   >
                     Mais em {{ project.woodTone }}
-                  </span>
-                </button>
-                <!-- TODO ajustar tamanho de todos  -->
-                <button
-                    @click="handleDiscoverMore('environment', )"
-                    class="w-full text left px-3 py-2.5 rounded-lg transition-all duration-300 hover:shadow-sm group:"
-                    style="background-color: rgba(201, 166, 107, 0.08); border: 1px solid rgba(201, 166, 107, 0.2)"
-                >
-                  <span
-                      class="text-xs group-hover:translate-x-1  transition-transform duration-300"
-                      style="font-family: var(--font-sans); font-weight: 300; color: #2D4A3E"
-                  >
-                    Ver mais {{ project.woodTone }}{{ project.environment }}
                   </span>
                 </button>
               </div>
@@ -368,7 +358,7 @@
 
 <script setup lang="ts">
 import {ref, computed, watch} from 'vue'
-import {X, ChevronLeft, ChevronRight} from 'lucide-vue-next'
+import {Armchair, BedDouble, BriefcaseBusiness, CookingPot, X, ChevronLeft, ChevronRight} from 'lucide-vue-next'
 // Importar componentes UI reutilizáveis
 import {IconButton, Heading, Divider} from './ui'
 
@@ -517,6 +507,17 @@ const getEnvironmentLabel = (env: string) => {
     'Living Room': 'Sala'
   }
   return labels[env] || 'Sala'
+}
+
+// Ícone discreto correspondente a cada ambiente.
+const getEnvironmentIcon = (env: string) => {
+  const icons = {
+    Kitchen: CookingPot,
+    Office: BriefcaseBusiness,
+    Bedroom: BedDouble,
+    'Living Room': Armchair,
+  }
+  return icons[env as keyof typeof icons] || Armchair
 }
 
 // Obter label do ambiente no plural em português

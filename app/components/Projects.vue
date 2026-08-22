@@ -368,4 +368,3 @@ const getAspectRatio = (index: number) => {
   opacity: 0;
 }
 </style>
-
