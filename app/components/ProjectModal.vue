@@ -406,6 +406,7 @@ interface Project {
 interface Props {
   isOpen: boolean
   project: Project | null
+  projects: Project[]
 }
 
 const props = defineProps<Props>()
@@ -427,7 +428,16 @@ watch(() => props.isOpen, (isOpen) => {
 // Imagens da galeria
 const galleryImages = computed(() => {
   if (!props.project) return []
-  return props.project.gallery?.length ? props.project.gallery : [props.project.image]
+  if (props.project.gallery?.length) return props.project.gallery
+
+  const placeholderImages = [
+    props.project.image,
+    ...props.projects
+      .map(project => project.image)
+      .filter(image => image !== props.project?.image),
+  ]
+
+  return placeholderImages.slice(0, 5)
 })
 
 // Descrição do projeto

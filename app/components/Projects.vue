@@ -130,6 +130,7 @@
     :isOpen="isModalOpen"
     @close="handleCloseModal"
     :project="selectedProject"
+    :projects="allProjects"
     @filterChange="setActiveFilter"
     @colorChange="setActiveColor"
   />
